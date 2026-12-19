@@ -59,7 +59,7 @@ class Bpb:
 
 
 class Stick:
-    def __init__(self, path, writable=False, stride=None, slots=100):
+    def __init__(self, path, writable=False, stride=None, slots=1000):
         # On a block device O_EXCL makes the kernel refuse if it is mounted.
         flags = (os.O_RDWR | os.O_EXCL) if writable else os.O_RDONLY
         self.fd = os.open(path, flags)
@@ -296,8 +296,8 @@ def main():
     p.add_argument("device")
     p.add_argument("--stride", type=lambda s: int(s, 0),
                    help="bytes between slots (default: detect, else 0x180000)")
-    p.add_argument("--slots", type=int, default=100,
-                   help="number of slots (default 100; some units have 1000)")
+    p.add_argument("--slots", type=int, default=1000,
+                   help="maximum number of slots (default 1000; some units have 100)")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     def add(name, func, help):

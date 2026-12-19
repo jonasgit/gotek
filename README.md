@@ -38,7 +38,7 @@ These go before the command:
 | Option | Meaning |
 | --- | --- |
 | `--stride N` | Bytes between slots (default: detected, else `0x180000`) |
-| `--slots N` | Number of slots (default 100; some units have 1000) |
+| `--slots N` | Maximum number of slots (default 1000; some units have 100) |
 
 These go after the command:
 
