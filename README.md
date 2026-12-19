@@ -13,7 +13,17 @@ mount them and copy the image files directly. The script refuses to open them.
 ## Requirements
 
 Linux and Python 3. There are no other dependencies. Accessing the stick
-usually requires `sudo`.
+usually requires `sudo` or changing permissions on the correct device.
+
+## Initialize
+The usb stick is best initialized in the Gotek:
+1. Power off computer
+2. Insert stick
+3. Push and hold both buttons pushed on gotek
+4. Power on computer
+5. Hold buttons until gotek begins counting 001, 002 and so on.
+6. Release buttons and wait til gotek returns to 000
+7. Finished. USB stick is initialized and can be used in Gotek and by this script.
 
 ## Usage
 
